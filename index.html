@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Valoración de Enfermería - Ingreso</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-primary-50 to-primary-100 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl bg-white rounded-xl shadow-xl overflow-hidden min-h-[93vh]">
+        <div class="bg-gradient-to-r from-primary-600 to-primary-800 py-4 px-8">
+            <div class="flex items-center space-x-4">
+                <div class="bg-white/20 p-3 rounded-full">
+                    <i class="fas fa-user-md text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white">Formulario de Valoración de Enfermería - Ingreso</h1>
+                    <p class="text-primary-100 flex items-center">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Complete la valoración inicial del paciente
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <form class="relative">
+            <!-- Campo oculto para fecha y hora -->
+            <input type="hidden" id="fechaHoraRegistro" name="fechaHoraRegistro">
+            
+            <!-- Scrollable form content -->
+            <div class="overflow-y-auto max-h-[calc(102vh-200px)] p-8 space-y-8">
+                <!-- Sección Datos Personales del Paciente -->
+                <fieldset id="personalDataSection" class="space-y-6 bg-primary-50/30 p-6 rounded-xl border border-primary-100">
+                    <legend class="text-lg font-semibold text-primary-800 px-2 flex items-center">
+                        <i class="fas fa-user-circle mr-2"></i>
+                        Datos Personales del Paciente
+                    </legend>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="tipoDocumento" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-id-card text-primary-500 mr-2 text-xs"></i>
+                                Tipo de documento de identificación
+                            </label>
+                            <select id="tipoDocumento" name="tipoDocumento"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                                <option value="">Seleccione tipo de documento</option>
+                                <option value="cedula_ciudadania">Cédula de ciudadanía</option>
+                                <option value="tarjeta_identidad">Tarjeta de identidad</option>
+                                <option value="registro_civil">Registro civil</option>
+                                <option value="cedula_extranjeria">Cédula de extranjería</option>
+                                <option value="pasaporte">Pasaporte</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="numeroDocumento" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-id-card-alt text-primary-500 mr-2 text-xs"></i>
+                                Número de documento de identificación
+                            </label>
+                            <input type="text" id="numeroDocumento" name="numeroDocumento" placeholder="Ingrese el número de documento"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <!-- Sección Signos Vitales y Datos Antropométricos -->
+                <fieldset id="vitalSignsSection" class="space-y-6 bg-primary-50/30 p-6 rounded-xl border border-primary-100">
+                    <legend class="text-lg font-semibold text-primary-800 px-2 flex items-center">
+                        <i class="fas fa-heartbeat mr-2"></i>
+                        Signos Vitales y Datos Antropométricos
+                    </legend>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="space-y-2">
+                            <label for="peso" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-weight text-primary-500 mr-2 text-xs"></i>
+                                Peso (kg)
+                            </label>
+                            <input type="number" id="peso" name="peso" placeholder="Ej: 68.5" step="0.1" min="0"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="estatura" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-ruler-vertical text-primary-500 mr-2 text-xs"></i>
+                                Estatura (cm)
+                            </label>
+                            <input type="number" id="estatura" name="estatura" placeholder="Ej: 175" min="0"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="presionArterial" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-heart text-primary-500 mr-2 text-xs"></i>
+                                Presión arterial (mmHg)
+                            </label>
+                            <input type="text" id="presionArterial" name="presionArterial" placeholder="Ej: 120/80"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="frecuenciaCardiaca" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-heartbeat text-primary-500 mr-2 text-xs"></i>
+                                Frecuencia cardíaca (lpm)
+                            </label>
+                            <input type="number" id="frecuenciaCardiaca" name="frecuenciaCardiaca" placeholder="Ej: 72" min="0"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="saturacionOxigeno" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-lungs text-primary-500 mr-2 text-xs"></i>
+                                Saturación de oxígeno (%)
+                            </label>
+                            <input type="number" id="saturacionOxigeno" name="saturacionOxigeno" placeholder="Ej: 98" min="0" max="100"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="temperatura" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-thermometer-half text-primary-500 mr-2 text-xs"></i>
+                                Temperatura (°C)
+                            </label>
+                            <input type="number" id="temperatura" name="temperatura" placeholder="Ej: 36.5" step="0.1" min="0"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" required>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <!-- Sección Observación Inicial de Enfermería -->
+                <fieldset id="initialObservationSection" class="space-y-6 bg-primary-50/30 p-6 rounded-xl border border-primary-100">
+                    <legend class="text-lg font-semibold text-primary-800 px-2 flex items-center">
+                        <i class="fas fa-clipboard-check mr-2"></i>
+                        Observación Inicial de Enfermería
+                    </legend>
+                    
+                    <div class="space-y-2">
+                        <label for="observacionInicial" class="block text-sm font-medium text-gray-700 flex items-center">
+                            <i class="fas fa-notes-medical text-primary-500 mr-2 text-xs"></i>
+                            Descripción general del estado físico y emocional del paciente
+                        </label>
+                        <textarea id="observacionInicial" name="observacionInicial" rows="5" maxlength="450"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" 
+                               placeholder="Describa el estado general del paciente, incluyendo signos visibles de lesiones, alteraciones conductuales, nivel de conciencia, higiene personal, etc." required></textarea>
+                        <p class="text-xs text-gray-500 text-right"><span id="charCountObservacion">0</span>/450 caracteres</p>
+                    </div>
+                </fieldset>
+                
+                <!-- Sección Revisión de Antecedentes y Diagnósticos -->
+                <fieldset id="medicalHistorySection" class="space-y-6 bg-primary-50/30 p-6 rounded-xl border border-primary-100">
+                    <legend class="text-lg font-semibold text-primary-800 px-2 flex items-center">
+                        <i class="fas fa-file-medical mr-2"></i>
+                        Revisión de Antecedentes y Diagnósticos
+                    </legend>
+                    
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-bandaid text-primary-500 mr-2 text-xs"></i>
+                                ¿Presenta lesiones visibles al ingreso?
+                            </label>
+                            <div class="flex items-center space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="lesionesVisibles" value="si" class="h-4 w-4 text-primary-600 focus:ring-primary-500" onchange="toggleLesionesDescription()">
+                                    <span class="ml-2 text-gray-700">Sí</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="lesionesVisibles" value="no" class="h-4 w-4 text-primary-600 focus:ring-primary-500" onchange="toggleLesionesDescription()" checked>
+                                    <span class="ml-2 text-gray-700">No</span>
+                                </label>
+                            </div>
+                            
+                            <div id="lesionesDescriptionContainer" style="display: none;" class="mt-4">
+                                <label for="descripcionLesiones" class="block text-sm font-medium text-gray-700 flex items-center">
+                                    <i class="fas fa-comment-medical text-primary-500 mr-2 text-xs"></i>
+                                    Describa las lesiones visibles
+                                </label>
+                                <textarea id="descripcionLesiones" name="descripcionLesiones" rows="3" maxlength="300"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" 
+                                       placeholder="Describa tipo, ubicación y características de las lesiones"></textarea>
+                                <p class="text-xs text-gray-500 text-right"><span id="charCountLesiones">0</span>/300 caracteres</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-stethoscope text-primary-500 mr-2 text-xs"></i>
+                                ¿El paciente refiere diagnóstico médico previo?
+                            </label>
+                            <div class="flex items-center space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="diagnosticoPrevio" value="si" class="h-4 w-4 text-primary-600 focus:ring-primary-500" onchange="toggleDiagnosticoDescription()">
+                                    <span class="ml-2 text-gray-700">Sí</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="diagnosticoPrevio" value="no" class="h-4 w-4 text-primary-600 focus:ring-primary-500" onchange="toggleDiagnosticoDescription()" checked>
+                                    <span class="ml-2 text-gray-700">No</span>
+                                </label>
+                            </div>
+                            
+                            <div id="diagnosticoDescriptionContainer" style="display: none;" class="mt-4">
+                                <label for="descripcionDiagnosticos" class="block text-sm font-medium text-gray-700 flex items-center">
+                                    <i class="fas fa-file-medical-alt text-primary-500 mr-2 text-xs"></i>
+                                    Diagnóstico(s) reportado(s) por el paciente
+                                </label>
+                                <textarea id="descripcionDiagnosticos" name="descripcionDiagnosticos" rows="3" maxlength="300"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" 
+                                       placeholder="Describa los diagnósticos médicos previos reportados por el paciente"></textarea>
+                                <p class="text-xs text-gray-500 text-right"><span id="charCountDiagnosticos">0</span>/300 caracteres</p>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <!-- Sección Medicamentos y Fórmulas médicas -->
+                <fieldset id="medicationSection" class="space-y-6 bg-primary-50/30 p-6 rounded-xl border border-primary-100">
+                    <legend class="text-lg font-semibold text-primary-800 px-2 flex items-center">
+                        <i class="fas fa-pills mr-2"></i>
+                        Medicamentos y Fórmulas médicas
+                    </legend>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700 flex items-center">
+                            <i class="fas fa-prescription-bottle-alt text-primary-500 mr-2 text-xs"></i>
+                            ¿El paciente ingresa con tratamiento o fórmula médica?
+                        </label>
+                        <div class="flex items-center space-x-4">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="tratamientoIngreso" value="si" class="h-4 w-4 text-primary-600 focus:ring-primary-500" onchange="toggleTratamientoDescription()">
+                                <span class="ml-2 text-gray-700">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="tratamientoIngreso" value="no" class="h-4 w-4 text-primary-600 focus:ring-primary-500" onchange="toggleTratamientoDescription()" checked>
+                                <span class="ml-2 text-gray-700">No</span>
+                            </label>
+                        </div>
+                        
+                        <div id="tratamientoDescriptionContainer" style="display: none;" class="mt-4">
+                            <label for="descripcionTratamiento" class="block text-sm font-medium text-gray-700 flex items-center">
+                                <i class="fas fa-prescription text-primary-500 mr-2 text-xs"></i>
+                                Registro de medicamentos
+                            </label>
+                            <textarea id="descripcionTratamiento" name="descripcionTratamiento" rows="3" maxlength="300"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" 
+                                   placeholder="Registre nombre de medicamentos, dosis y frecuencia"></textarea>
+                            <p class="text-xs text-gray-500 text-right"><span id="charCountTratamiento">0</span>/300 caracteres</p>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <!-- Sección Recomendaciones de enfermería -->
+                <fieldset id="recommendationsSection" class="space-y-6 bg-primary-50/30 p-6 rounded-xl border border-primary-100">
+                    <legend class="text-lg font-semibold text-primary-800 px-2 flex items-center">
+                        <i class="fas fa-clipboard-list mr-2"></i>
+                        Recomendaciones de enfermería
+                    </legend>
+                    
+                    <div class="space-y-2">
+                        <label for="recomendaciones" class="block text-sm font-medium text-gray-700 flex items-center">
+                            <i class="fas fa-procedures text-primary-500 mr-2 text-xs"></i>
+                            Indicaciones especiales
+                        </label>
+                        <textarea id="recomendaciones" name="recomendaciones" rows="5" maxlength="550"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition duration-200" 
+                               placeholder="Indique si requiere atención médica inmediata, seguimiento, aislamiento, observación especial, etc." required></textarea>
+                        <p class="text-xs text-gray-500 text-right"><span id="charCountRecomendaciones">0</span>/550 caracteres</p>
+                    </div>
+                </fieldset>
+                
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-gray-200">
+                    <div class="mb-4 sm:mb-0">
+                        <div class="flex items-center">
+                            <input id="terms" name="terms" type="checkbox" 
+                                   class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded" required>
+                            <label for="terms" class="ml-2 block text-sm text-gray-700">
+                                Confirmo que los datos registrados son verídicos
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <button type="reset" class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition duration-200 flex items-center">
+                            <i class="fas fa-redo mr-2"></i>
+                            Limpiar formulario
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-800 text-white rounded-lg hover:from-primary-700 hover:to-primary-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition duration-200 flex items-center">
+                            <i class="fas fa-save mr-2"></i>
+                            Guardar Valoración
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // Función para establecer la fecha y hora actual al cargar el formulario
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const fechaHora = now.toISOString();
+            document.getElementById('fechaHoraRegistro').value = fechaHora;
+            
+            // Configurar contadores de caracteres
+            setupCharacterCounter('observacionInicial', 'charCountObservacion', 450);
+            setupCharacterCounter('descripcionLesiones', 'charCountLesiones', 300);
+            setupCharacterCounter('descripcionDiagnosticos', 'charCountDiagnosticos', 300);
+            setupCharacterCounter('descripcionTratamiento', 'charCountTratamiento', 300);
+            setupCharacterCounter('recomendaciones', 'charCountRecomendaciones', 550);
+        });
+        
+        function setupCharacterCounter(textareaId, counterId, maxLength) {
+            const textarea = document.getElementById(textareaId);
+            const counter = document.getElementById(counterId);
+            
+            if (textarea && counter) {
+                textarea.addEventListener('input', function() {
+                    const remaining = this.value.length;
+                    counter.textContent = remaining;
+                    
+                    if (remaining > maxLength * 0.9) {
+                        counter.classList.add('text-red-500');
+                        counter.classList.remove('text-gray-500');
+                    } else {
+                        counter.classList.remove('text-red-500');
+                        counter.classList.add('text-gray-500');
+                    }
+                });
+            }
+        }
+        
+        function toggleLesionesDescription() {
+            const lesionesSi = document.querySelector('input[name="lesionesVisibles"]:checked').value === 'si';
+            const container = document.getElementById('lesionesDescriptionContainer');
+            
+            if (lesionesSi) {
+                container.style.display = 'block';
+                document.getElementById('descripcionLesiones').required = true;
+            } else {
+                container.style.display = 'none';
+                document.getElementById('descripcionLesiones').required = false;
+                document.getElementById('descripcionLesiones').value = '';
+                document.getElementById('charCountLesiones').textContent = '0';
+            }
+        }
+        
+        function toggleDiagnosticoDescription() {
+            const diagnosticoSi = document.querySelector('input[name="diagnosticoPrevio"]:checked').value === 'si';
+            const container = document.getElementById('diagnosticoDescriptionContainer');
+            
+            if (diagnosticoSi) {
+                container.style.display = 'block';
+                document.getElementById('descripcionDiagnosticos').required = true;
+            } else {
+                container.style.display = 'none';
+                document.getElementById('descripcionDiagnosticos').required = false;
+                document.getElementById('descripcionDiagnosticos').value = '';
+                document.getElementById('charCountDiagnosticos').textContent = '0';
+            }
+        }
+        
+        function toggleTratamientoDescription() {
+            const tratamientoSi = document.querySelector('input[name="tratamientoIngreso"]:checked').value === 'si';
+            const container = document.getElementById('tratamientoDescriptionContainer');
+            
+            if (tratamientoSi) {
+                container.style.display = 'block';
+                document.getElementById('descripcionTratamiento').required = true;
+            } else {
+                container.style.display = 'none';
+                document.getElementById('descripcionTratamiento').required = false;
+                document.getElementById('descripcionTratamiento').value = '';
+                document.getElementById('charCountTratamiento').textContent = '0';
+            }
+        }
+    </script>
+</body>
+</html>
